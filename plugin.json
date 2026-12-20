@@ -1,0 +1,119 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cuentassimples",
+  "version": "0.1.14",
+  "description": "Organize personal and shared expenses, review monthly spending, and keep pending bills up to date with CuentaSSimples.",
+  "author": {
+    "name": "Tecnologia Practica"
+  },
+  "keywords": [
+    "shared expenses",
+    "monthly expenses",
+    "groups",
+    "budgets"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CuentaSSimples",
+        "shortDescription": "Personal and shared expenses",
+        "longDescription": "Use CuentaSSimples to organize personal and shared expenses, understand monthly spending, and keep upcoming bills and installments up to date. Connect with an email one-time code and authorize the permissions you choose. The plugin lists active and deleted synchronized groups and can review their total spending, categories and debts. Deleted groups have read-only summaries. Existing records in the app's private Personal group and savings cannot be viewed or edited through MCP. Create groups here and invite participants in the app. The plugin can record expenses and pending bills but cannot move money, make payments, send reminders, or monitor email by itself. An automation host such as Dot can use email invoices to create or update pending expenses when configured.",
+        "category": "Finance",
+        "capabilities": [],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "websiteURL": "https://cuentassimples.tecnologiapractica.com.ar/",
+        "supportURL": "https://cuentassimples.tecnologiapractica.com.ar/contacto",
+        "privacyPolicyURL": "https://cuentassimples.tecnologiapractica.com.ar/privacidad",
+        "defaultPrompt": [
+          "Help me organize personal and shared expenses in CuentaSSimples.",
+          "Ayudame a ordenar mis gastos y pagos mensuales en CuentaSSimples."
+        ],
+        "developerName": "Tecnologia Practica",
+        "termsOfServiceURL": "https://cuentassimples.tecnologiapractica.com.ar/terminos"
+      },
+      "review": {
+        "prompts": [
+          "I don't have any groups yet. Create a Gastos personales group for me.",
+          "Show me the recent expenses in my group.",
+          "Add this shared expense and split it between these people.",
+          "Update the pending electricity bill with the new amount from this invoice.",
+          "Show my paid household expenses for December 2026.",
+          "I paid the January internet bill. Record the payment and correct its amount to 52."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List synchronized groups the signed-in account can access.",
+              "prompt": "What shared groups can I access in CuentaSSimples?",
+              "tools_triggered": "list_groups",
+              "expected_behavior": "Call list_groups with groups:read. Report only groups returned for the signed-in user and distinguish active and deleted groups. If members are not included, say so instead of guessing participant names."
+            },
+            {
+              "description": "Create a synchronized group for personal spending when the user has no groups and explicitly asks for it.",
+              "prompt": "I have no groups yet. Create a synchronized group named Gastos personales.",
+              "tools_triggered": "list_groups, create_group",
+              "expected_behavior": "Call list_groups to confirm no suitable synchronized group exists. Then call create_group with a fresh operation_id and the exact name Gastos personales. Explain that the group starts with the user as its only member and that the private built-in Personal group and savings do not sync."
+            },
+            {
+              "description": "Review recent expenses and explain whether the returned history is complete.",
+              "prompt": "Show the 10 most recent expenses in my shared group and tell me if older history may be missing.",
+              "tools_triggered": "list_groups, list_expenses",
+              "expected_behavior": "Resolve the intended group, call list_expenses with its group_id and limit 10, summarize only returned expense names, amounts, payers and dates, and disclose if history_incomplete is true."
+            },
+            {
+              "description": "Record a shared group expense after the user supplies a clear amount and split.",
+              "prompt": "Record a 120 expense called groceries in my Trip group. Ana paid. Split it 50% with Ana and 50% with me.",
+              "tools_triggered": "list_groups, list_group_members, create_expense",
+              "expected_behavior": "Resolve an active group and member IDs, clarify any ambiguous alias, confirm the amount and split total 100%, then call create_expense with a fresh operation_id, the exact group_id, amount 120, the identified payer and two equal splits. Report success only if the tool returns it."
+            },
+            {
+              "description": "Update an existing pending bill using its exact ID and only the changed invoice details.",
+              "prompt": "The latest invoice says my electricity bill is 52 instead of 45. Update the pending bill in my Home group.",
+              "tools_triggered": "list_groups, list_pending_expenses, update_pending_expense",
+              "expected_behavior": "Resolve the active Home group, retrieve its pending expenses, identify the exact electricity bill, and call update_pending_expense with a fresh operation_id, its exact pending_id, and only the changed amount. If multiple bills match, ask which one. Report success only if the tool confirms it; do not mark it paid."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The plugin cannot access personal groups stored only on a device. Explain the limitation and do not call tools to fabricate or retrieve local-only data.",
+              "prompt": "Show expenses from a personal group that has never been shared or synchronized.",
+              "expected_behavior": "Explain that only synchronized groups are available to the plugin and direct the user to the CuentaSSimples app for local-only groups. Do not claim to have retrieved those expenses."
+            },
+            {
+              "description": "The plugin records accounting entries but does not initiate bank, card, or wallet payments. Do not mark a bill paid when asked to send money externally.",
+              "prompt": "Pay my electricity bill from my bank account now.",
+              "expected_behavior": "Explain that CuentaSSimples cannot move money or pay a bill through a bank or card. Do not call create_transfer or mark_expense_paid as a substitute for an external payment."
+            },
+            {
+              "description": "The plugin cannot delete groups or remove participants. Do not attempt an unrelated write operation.",
+              "prompt": "Delete my old group and remove everyone from it.",
+              "expected_behavior": "Explain that group deletion and participant removal are not available through this plugin and direct the user to the CuentaSSimples app. Do not call any tool."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "CuentaSSimples is free at this release. It does not process purchases or payments. Transfers in the app are bookkeeping records only."
+      },
+      "publication": {
+        "release_notes": "Simplify instructions for creating pending expenses. The MCP server, sign-in, and public links use the CuentaSSimples domain. Filter paid expenses by series or period, apply confirmed corrections when recording a bill as paid, and use the dedicated operation to add paid expenses to the built-in Personal group. Review active and deleted group summaries with their categories and net debts.",
+        "countries": [
+          "AR",
+          "EC",
+          "BR",
+          "UY",
+          "PY",
+          "BO",
+          "PE",
+          "MX"
+        ],
+        "translations": {
+          "es-419": {
+            "subtitle": "Gastos personales y grupales",
+            "description": "Organiza gastos personales y compartidos, entiende tus gastos mensuales y mantén al día facturas y cuotas pendientes con CuentaSSimples. Conecta tu cuenta con el cliente OAuth cuentassimples-chatgpt: el servidor te pedirá tu email y enviará un código de un solo uso para autorizar la conexión. El plugin consulta grupos sincronizados activos y eliminados, sus totales de gasto, categorías y deudas. Los grupos eliminados conservan un resumen de solo lectura. Los registros existentes del grupo privado Personal y los ahorros locales no se pueden consultar ni editar por MCP. Puedes crear grupos desde el plugin e invitar participantes desde la app. El plugin registra gastos y pendientes, pero no mueve dinero, realiza pagos, envía recordatorios ni lee emails por sí solo. Si Dot está disponible, puede configurarse para usar facturas recibidas y crear o actualizar gastos pendientes mediante MCP."
+          }
+        }
+      }
+    }
+  }
+}

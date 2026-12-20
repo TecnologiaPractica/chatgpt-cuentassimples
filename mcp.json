@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "cuentassimples": {
+      "type": "streamable-http",
+      "url": "https://cuentassimples.tecnologiapractica.com.ar/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://cuentassimples.tecnologiapractica.com.ar/oauth/authorize",
+            "tokenUrl": "https://cuentassimples.tecnologiapractica.com.ar/api/mcp-token",
+            "client": {
+              "mode": "provided",
+              "clientId": "cuentassimples-chatgpt",
+              "tokenEndpointAuthMethod": "none"
+            }
+          },
+          "defaultScopes": [
+            "groups:read",
+            "members:read",
+            "expenses:read",
+            "groups:write",
+            "expenses:write",
+            "transfers:write"
+          ]
+        }
+      }
+    }
+  }
+}
