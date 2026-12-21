@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cuentassimples",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Organize personal and shared expenses, review monthly spending, and keep pending bills up to date with CuentaSSimples.",
   "author": {
     "name": "Tecnologia Practica"
