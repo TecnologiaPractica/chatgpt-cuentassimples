@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cuentassimples",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Organize personal and shared expenses, review monthly spending, and keep pending bills up to date with CuentaSSimples.",
   "author": {
     "name": "Tecnologia Practica"
@@ -53,7 +53,7 @@
               "description": "Create a synchronized group for personal spending when the user has no groups and explicitly asks for it.",
               "prompt": "I have no groups yet. Create a synchronized group named Gastos personales.",
               "tools_triggered": "list_groups, create_group",
-              "expected_behavior": "Call list_groups to confirm no suitable synchronized group exists. Then call create_group with a fresh operation_id and the exact name Gastos personales. Explain that the group starts with the user as its only member and that the private built-in No group and savings do not sync."
+              "expected_behavior": "Call list_groups to confirm no suitable synchronized group exists. Then call create_group with a fresh operation_id and the exact name Gastos personales. Explain that the group starts with the user as its only member and that existing records in the private No group destination and local savings are unavailable through MCP."
             },
             {
               "description": "Record a new paid expense in the private No group destination using a valid subcategory.",
@@ -76,9 +76,9 @@
           ],
           "negative": [
             {
-              "description": "The plugin cannot access personal groups stored only on a device. Explain the limitation and do not call tools to fabricate or retrieve local-only data.",
-              "prompt": "Show expenses from a personal group that has never been shared or synchronized.",
-              "expected_behavior": "Explain that only synchronized groups are available to the plugin and direct the user to the CuentaSSimples app for local-only groups. Do not claim to have retrieved those expenses."
+              "description": "Existing expenses in the private No group destination are stored locally. Explain the limitation and direct the user to the app.",
+              "prompt": "Show my existing expenses in No group (Sin grupo).",
+              "expected_behavior": "Explain that existing No group expenses cannot be queried through MCP and that the user can review them in CuentaSSimples. Do not claim to have retrieved those expenses."
             },
             {
               "description": "The plugin records accounting entries but does not initiate bank, card, or wallet payments. Do not mark a bill paid when asked to send money externally.",
