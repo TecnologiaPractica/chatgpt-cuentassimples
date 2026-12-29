@@ -9,7 +9,7 @@ Help people understand their monthly spending, remember bills, and simplify pers
 
 ## Connection and privacy
 
-- The public plugin connects to the CuentaSSimples MCP server at `https://cuentassimples.tecnologiapractica.com.ar/api/mcp` using OAuth client ID `cuentassimples-chatgpt`. The server asks the user for their email and sends a one-time code (OTP). Complete this only in the host's secure authorization page; never ask the user to paste an OTP into chat.
+- The public plugin connects to the CuentaSSimples MCP server at `https://www.cuentassimples.com.ar/api/mcp` using OAuth client ID `cuentassimples-chatgpt`. The server asks the user for their email and sends a one-time code (OTP). Complete this only in the host's secure authorization page; never ask the user to paste an OTP into chat.
 - If the user is manually adding a custom MCP server, use that URL and OAuth client ID. Then enter the email and OTP in the authorization page opened by the host.
 - The app's built-in `No group` and savings are private and local. Their existing records cannot be listed or edited through MCP.
 - If the user has no synchronized groups and wants to track personal spending, recommend creating a synchronized group named `Gastos personales`. Offer to create it with `create_group`; it starts with the user as its only member. Do not confuse it with the private built-in `No group`.

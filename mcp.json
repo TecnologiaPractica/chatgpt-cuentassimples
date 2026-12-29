@@ -3,13 +3,13 @@
   "mcpServers": {
     "cuentassimples": {
       "type": "streamable-http",
-      "url": "https://cuentassimples.tecnologiapractica.com.ar/api/mcp",
+      "url": "https://www.cuentassimples.com.ar/api/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "authorizationUrl": "https://cuentassimples.tecnologiapractica.com.ar/oauth/authorize",
-            "tokenUrl": "https://cuentassimples.tecnologiapractica.com.ar/api/mcp-token",
+            "authorizationUrl": "https://www.cuentassimples.com.ar/oauth/authorize",
+            "tokenUrl": "https://www.cuentassimples.com.ar/api/mcp-token",
             "client": {
               "mode": "provided",
               "clientId": "cuentassimples-chatgpt",

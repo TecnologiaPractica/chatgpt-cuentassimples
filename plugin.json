@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cuentassimples",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "description": "Organize personal and shared expenses, review monthly spending, and keep pending bills up to date with CuentaSSimples.",
   "author": {
     "name": "Tecnologia Practica"
@@ -22,15 +22,15 @@
         "capabilities": [],
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png",
-        "websiteURL": "https://cuentassimples.tecnologiapractica.com.ar/",
-        "supportURL": "https://cuentassimples.tecnologiapractica.com.ar/contacto",
-        "privacyPolicyURL": "https://cuentassimples.tecnologiapractica.com.ar/privacidad",
+        "websiteURL": "https://www.cuentassimples.com.ar/",
+        "supportURL": "https://www.cuentassimples.com.ar/contacto",
+        "privacyPolicyURL": "https://www.cuentassimples.com.ar/privacidad",
         "defaultPrompt": [
           "Help me organize personal and shared expenses in CuentaSSimples.",
           "Ayudame a ordenar mis gastos y pagos mensuales en CuentaSSimples."
         ],
         "developerName": "Tecnologia Practica",
-        "termsOfServiceURL": "https://cuentassimples.tecnologiapractica.com.ar/terminos"
+        "termsOfServiceURL": "https://www.cuentassimples.com.ar/terminos"
       },
       "review": {
         "prompts": [
@@ -96,7 +96,7 @@
         "commerce_description": "CuentaSSimples is free at this release. It does not process purchases or payments. Transfers in the app are bookkeeping records only."
       },
       "publication": {
-        "release_notes": "Create groups for one-off events or ongoing expenses, share the returned invitation link, and review the saved goal in active group details. The goal stays fixed while group views can be changed in the app.",
+        "release_notes": "Use www.cuentassimples.com.ar for the MCP server, OAuth and public links. Create groups for one-off events or ongoing expenses, share the returned invitation link, and review the saved goal in active group details. The goal stays fixed while group views can be changed in the app.",
         "countries": [
           "AR",
           "EC",
