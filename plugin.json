@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cuentassimples",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "description": "Organize personal and shared expenses, review monthly spending, and keep pending bills up to date with CuentaSSimples.",
   "author": {
     "name": "Tecnologia Practica"
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "CuentaSSimples",
         "shortDescription": "Personal and shared expenses",
-        "longDescription": "Use CuentaSSimples to organize personal and shared expenses, understand monthly spending, and keep upcoming bills and installments up to date. Connect with an email one-time code and authorize the permissions you choose. The plugin lists active and deleted synchronized groups and can review their total spending, categories and debts. Deleted groups have read-only summaries. Record new paid expenses for the app's private No group destination and import them when a compatible app syncs. Existing No group records and local savings cannot be viewed or edited through MCP. Categorize new expenses and pending bills using the app's category and subcategory catalog. Create groups here and invite participants in the app. The plugin can record expenses and pending bills but cannot move money, make payments, send reminders, or monitor email by itself. An automation host such as Dot can use email invoices to create or update pending expenses when configured. Leave the payment method unset for ordinary expenses. Use a saved method for credit-card purchases and automatic debits. CuentaSSimples can record them as paid on the applicable due date. Look up methods only during setup, when a named method is unfamiliar, or when refreshing a reused list at most weekly. Add or remove methods in the app. Expenses with a saved payment method are assigned entirely to the connected user and cannot be split. Other members cannot see them while pending.",
+        "longDescription": "Use CuentaSSimples to organize personal and shared expenses, understand monthly spending, and keep upcoming bills and installments up to date. Connect with an email one-time code and authorize the permissions you choose. The plugin lists active and deleted synchronized groups and can review their total spending, categories and debts. Deleted groups have read-only summaries. Record new paid expenses for the app's private No group destination and import them when a compatible app syncs. Existing No group records and local savings cannot be viewed or edited through MCP. Categorize new expenses and pending bills using the app's category and subcategory catalog. Create groups here and invite participants in the app. The plugin can record expenses and pending bills but cannot move money, make payments, send reminders, or monitor email by itself. An automation host such as Dot can use email invoices to create or update pending expenses when configured. Leave the payment method unset for ordinary expenses. Use a saved method for credit-card purchases and automatic debits. CuentaSSimples can record them as paid on the applicable due date. Look up methods only during setup, when a named method is unfamiliar, or when refreshing a reused list at most weekly. Add or remove methods in the app. Expenses with a saved payment method are assigned entirely to the connected user and cannot be split. Other members cannot see them while pending. Create a group for a specific event or for ongoing expenses, then share its invitation link. The goal is fixed at creation. Group views can be changed in the app.",
         "category": "Finance",
         "capabilities": [],
         "logo": "./assets/icon.png",
@@ -34,7 +34,7 @@
       },
       "review": {
         "prompts": [
-          "I don't have any groups yet. Create a Gastos personales group for me.",
+          "Create a group named Weekend Trip to split the costs of a trip, and give me the invite link.",
           "I paid for a coffee. Record a 4 expense in No group.",
           "Add this shared expense and split it between these people.",
           "Update the pending electricity bill with the new amount from this invoice.",
@@ -44,10 +44,10 @@
         "test_cases": {
           "positive": [
             {
-              "description": "List synchronized groups the signed-in account can access.",
-              "prompt": "What shared groups can I access in CuentaSSimples?",
-              "tools_triggered": "list_groups",
-              "expected_behavior": "Call list_groups with groups:read. Report only groups returned for the signed-in user and distinguish active and deleted groups. If members are not included, say so instead of guessing participant names."
+              "description": "Choose the goal for a one-off event, then return the group invitation.",
+              "prompt": "Create a group named Weekend Trip to split the costs of this trip. Give me the invitation link.",
+              "tools_triggered": "create_group",
+              "expected_behavior": "Create the group with a fresh operation_id, name Weekend Trip and goal 1. Show the active invite_url returned by the tool when present. Explain that the goal is fixed and the group views can be changed in the app."
             },
             {
               "description": "Schedule a credit card expense using a saved payment method.",
@@ -96,7 +96,7 @@
         "commerce_description": "CuentaSSimples is free at this release. It does not process purchases or payments. Transfers in the app are bookkeeping records only."
       },
       "publication": {
-        "release_notes": "Use optional saved payment methods for credit card expenses and recurring automatic debits. Look up methods when needed, correct due days, and track pending and paid status. Sin grupo supports paid cash expenses. Saved methods require a single payer and keep pending expenses private to that payer.",
+        "release_notes": "Create groups for one-off events or ongoing expenses, share the returned invitation link, and review the saved goal in active group details. The goal stays fixed while group views can be changed in the app.",
         "countries": [
           "AR",
           "EC",
@@ -110,7 +110,7 @@
         "translations": {
           "es-419": {
             "subtitle": "Gastos personales y grupales",
-            "description": "Organiza gastos personales y compartidos, entiende tus gastos mensuales y mantén al día facturas y cuotas pendientes con CuentaSSimples. Conecta tu cuenta con el cliente OAuth cuentassimples-chatgpt: el servidor te pedirá tu email y enviará un código de un solo uso para autorizar la conexión. El plugin consulta grupos sincronizados activos y eliminados, sus totales de gasto, categorías y deudas. Los grupos eliminados conservan un resumen de solo lectura. Puedes registrar gastos pagados en Sin grupo para que se importen al sincronizar una versión compatible de la app. Sus registros existentes y los ahorros locales son privados. Clasifica los gastos nuevos y pendientes con las categorías y subcategorías del catálogo de la app. Puedes crear grupos desde el plugin e invitar participantes desde la app. El plugin registra gastos y pendientes, pero no mueve dinero, realiza pagos, envía recordatorios ni lee emails por sí solo. Si Dot está disponible, puede configurarse para usar facturas recibidas y crear o actualizar gastos pendientes mediante MCP. Omití el medio de pago por defecto. Usá uno guardado para tarjetas o débitos automáticos. CuentaSSimples registra el pago al vencimiento. Consultá los medios al comenzar a usarlos, si no reconocés uno o para refrescar una lista como máximo una vez por semana. Crealos y eliminalos desde la app. Con un medio guardado, el usuario conectado asume el 100% del gasto y los demás miembros no lo ven mientras está pendiente."
+            "description": "Organiza gastos personales y compartidos, entiende tus gastos mensuales y mantén al día facturas y cuotas pendientes con CuentaSSimples. Conecta tu cuenta con el cliente OAuth cuentassimples-chatgpt: el servidor te pedirá tu email y enviará un código de un solo uso para autorizar la conexión. El plugin consulta grupos sincronizados activos y eliminados, sus totales de gasto, categorías y deudas. Los grupos eliminados conservan un resumen de solo lectura. Puedes registrar gastos pagados en Sin grupo para que se importen al sincronizar una versión compatible de la app. Sus registros existentes y los ahorros locales son privados. Clasifica los gastos nuevos y pendientes con las categorías y subcategorías del catálogo de la app. Puedes crear grupos desde el plugin e invitar participantes desde la app. El plugin registra gastos y pendientes, pero no mueve dinero, realiza pagos, envía recordatorios ni lee emails por sí solo. Si Dot está disponible, puede configurarse para usar facturas recibidas y crear o actualizar gastos pendientes mediante MCP. Omití el medio de pago por defecto. Usá uno guardado para tarjetas o débitos automáticos. CuentaSSimples registra el pago al vencimiento. Consultá los medios al comenzar a usarlos, si no reconocés uno o para refrescar una lista como máximo una vez por semana. Crealos y eliminalos desde la app. Con un medio guardado, el usuario conectado asume el 100% del gasto y los demás miembros no lo ven mientras está pendiente. Creá grupos para repartir gastos de un evento puntual o para administrar gastos a largo plazo y compartí su enlace de invitación. El objetivo se fija al crearlo. Las vistas se pueden cambiar desde la app."
           }
         }
       }
